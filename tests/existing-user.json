@@ -1,0 +1,8 @@
+{
+  "offline": true,
+  "track": { "title": "Espresso", "artist": "Sabrina Carpenter" },
+  "steps": [
+    { "storage": { "since": 1 } },
+    { "hook": "home", "expect": { "contains": "Rate it good" } }
+  ]
+}

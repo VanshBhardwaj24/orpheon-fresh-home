@@ -397,13 +397,14 @@ function items(xs, now, withWhen) {
   });
 }
 
-// One quiet line at a time, never a pop-up: after 7 days a request for a 👍 on the Ratings issue,
-// and only once that is hidden, after 30 days one line about the Ko-fi page. Both stay until hidden.
+// One quiet line at a time, never a pop-up: after 7 days a request to rate it in the store (the
+// "Rate it good" button on its store page), and only once that is hidden, after 30 days one line
+// about the Ko-fi page. Both stay until hidden.
 function askBlocks(now) {
   var since = get('since', now);
   var age = (now - since) / DAY;
   if (age >= 7 && !get('hideRate', false)) {
-    return [{ type: 'text', style: 'caption', text: 'Like Fresh Home? A 👍 on the Ratings issue at github.com/VanshBhardwaj24/orpheon-fresh-home helps other people find it.' },
+    return [{ type: 'text', style: 'caption', text: 'Like Fresh Home? Tap "Rate it good" in Extensions → Store → Fresh Home. It helps other people find it (it needs a GitHub account).' },
       { type: 'button', label: 'Hide this', icon: 'close', action: 'hideRate' }];
   }
   if (age >= 30 && get('hideRate', false) && !get('hideDonate', false)) {
@@ -487,7 +488,7 @@ myspoti.on('online', function () { refresh(); });
 
 myspoti.on('setting', function (e) {
   if (e.key === 'refresh' && e.pressed) return askRefresh(true);
-  if (e.key === 'support') return;
+  if (e.key === 'support' || e.key === 'rate' || e.key === 'more') return;   // text only
   if (e.key === 'forget' && e.pressed) {
     set('artists', {}); set('last', null); set('itunesIds', {}); set('deezerIds', {});
     var cache = get('cache', {}); delete cache.releases; delete cache.radio; set('cache', cache);
@@ -511,5 +512,11 @@ myspoti.provide('status', function () {
     (run.errors && run.errors.length ? ' · ' + cut(run.errors.join('; '), 120) : '') };
 });
 
-if (get('since', 0) === 0) set('since', Date.now());
+// First use: the oldest play remembered (1.0.0 kept no date of its own), else now.
+function firstUse() {
+  var artists = get('artists', {}), first = Date.now();
+  Object.keys(artists).forEach(function (k) { if (artists[k].t && artists[k].t < first) first = artists[k].t; });
+  return first;
+}
+if (get('since', 0) === 0) set('since', firstUse());
 if (needsRefresh()) myspoti.work.whenOnline();

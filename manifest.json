@@ -4,11 +4,11 @@
   "version": "1.1.0",
   "versionCode": 2,
   "author": "Vansh Bhardwaj",
-  "description": "Fills Home: new releases from the artists you play, a radio from the last artist you played, the top songs and albums of your country, and mood and genre playlists. Play counts stay on this phone; the catalogues are only asked by artist name.",
+  "description": "Fills Home: new releases from the artists you play, a radio from the last artist you played, the top songs and albums of your country, and mood and genre playlists. Play counts stay on this phone; the catalogues are only asked by artist name. The sections show at the bottom of Home once Home has loaded from your music account: with no account, Orpheon's Home stays empty and shows no extension sections.",
   "homepage": "https://github.com/VanshBhardwaj24/orpheon-fresh-home",
   "category": "discovery",
   "tags": ["home", "new releases", "charts", "radio", "discovery", "moods"],
-  "changelog": "A support link: a line in the settings page, and after a month one hideable line on Home about the Ko-fi page. Nothing else changed.",
+  "changelog": "New in 1.1.0:\n- The welcome note says where the sections appear, and that Orpheon shows them only once Home has loaded from a music account.\n- The store page, welcome note and settings in 10 more languages: Русский, Українська, Español, Português, Français, Deutsch, Türkçe, Bahasa Indonesia, हिन्दी, العربية.\n- After a week, one line on Home asks you to rate Fresh Home in the store. One tap hides it.\n- Settings: Rate Fresh Home, Also by me: Never Play, and a Ko-fi support link.",
   "actions": [
     { "name": "home.sections", "why": "Shows new releases, a radio, charts and moods at the end of Home" },
     { "name": "playback.events", "why": "Counts which artists you play, to find their new releases" },
@@ -29,11 +29,605 @@
     { "key": "showCharts", "type": "toggle", "label": "Top in your country", "default": true },
     { "key": "showMoods", "type": "toggle", "label": "Moods and genres", "default": true },
     { "key": "refresh", "type": "button", "label": "Refresh now", "description": "Asks the catalogues again (it also happens by itself every 6 hours)." },
+    { "key": "rate", "type": "button", "label": "Rate Fresh Home", "description": "Open Extensions → Store → Fresh Home and tap \"Rate it good\". A 👍 helps other people find it (it needs a GitHub account)." },
     { "key": "support", "type": "button", "label": "Support Fresh Home", "description": "Free and open source. If it helps you, a coffee keeps updates coming: ko-fi.com/vanshmusic" },
+    { "key": "more", "type": "button", "label": "Also by me: Never Play", "description": "Skips songs, artists, albums and words like \"sped up\" that you never want to hear. Find it in Extensions → Store." },
     { "key": "forget", "type": "button", "label": "Forget my artists", "description": "Clears the play counts kept on this phone." }
   ],
   "welcome": {
-    "message": "Fresh Home adds two sections at the end of Home: what's new from your artists, and what's popular where you are.",
-    "steps": ["Play a few songs: the artists you play are counted on this phone.", "Optional: pick your country and add artists to follow in this extension's settings."]
+    "message": "Fresh Home adds two sections at the bottom of Home: what's new from your artists, and what's popular where you are. Orpheon shows them once Home has loaded from your music account (such as YouTube Music). With no account, Home says \"Nothing to show yet\" and shows no extension sections.",
+    "steps": ["Play a few songs: the artists you play are counted on this phone.", "Optional: pick your country and add artists to follow in this extension's settings.", "Scroll to the bottom of Home to find the new sections."]
+  },
+  "translations": {
+    "ru": {
+      "description": "Наполняет Главную: новые релизы исполнителей, которых вы слушаете, радио по последнему исполнителю, топ песен и альбомов вашей страны, плейлисты по настроению и жанру. Счётчики прослушиваний остаются на телефоне. Разделы появляются внизу Главной, когда она загрузилась из музыкального аккаунта.",
+      "welcome": {
+        "message": "Fresh Home добавляет внизу Главной два раздела: новинки ваших исполнителей и то, что популярно у вас. Orpheon показывает их, когда Главная загрузилась из музыкального аккаунта (например, YouTube Music). Без аккаунта Главная пуста и разделов расширений нет.",
+        "steps": [
+          "Послушайте несколько песен: исполнители считаются на этом телефоне.",
+          "По желанию: выберите страну и добавьте исполнителей в настройках расширения.",
+          "Прокрутите Главную вниз, чтобы увидеть новые разделы."
+        ]
+      },
+      "actions": {
+        "home.sections": "Показывает новинки, радио, чарты и подборки в конце Главной",
+        "playback.events": "Считает, каких исполнителей вы слушаете, чтобы находить их новинки",
+        "storage": "Хранит эти счётчики и разделы на телефоне",
+        "settings.page": "Ваша страна, настроения, исполнители для подписки и показ разделов",
+        "network": "Запрашивает у Apple и Deezer релизы, чарты, радио и плейлисты"
+      },
+      "settings": {
+        "country": {
+          "label": "Страна"
+        },
+        "follow": {
+          "label": "Исполнители для подписки"
+        },
+        "moods": {
+          "label": "Настроения и жанры"
+        },
+        "window": {
+          "label": "Новое — выпущено за последние"
+        },
+        "showNew": {
+          "label": "Новые релизы"
+        },
+        "showRadio": {
+          "label": "Потому что вы слушали"
+        },
+        "showCharts": {
+          "label": "Топ вашей страны"
+        },
+        "showMoods": {
+          "label": "Настроения и жанры"
+        },
+        "refresh": {
+          "label": "Обновить сейчас"
+        },
+        "rate": {
+          "label": "Оценить Fresh Home"
+        },
+        "support": {
+          "label": "Поддержать Fresh Home"
+        },
+        "more": {
+          "label": "Ещё от меня: Never Play"
+        },
+        "forget": {
+          "label": "Забыть моих исполнителей"
+        }
+      }
+    },
+    "uk": {
+      "description": "Наповнює Головну: нові релізи виконавців, яких ви слухаєте, радіо за останнім виконавцем, топ пісень і альбомів вашої країни, плейлисти за настроєм і жанром. Лічильники прослуховувань лишаються на телефоні. Розділи з'являються внизу Головної, коли вона завантажилась із музичного акаунта.",
+      "welcome": {
+        "message": "Fresh Home додає внизу Головної два розділи: новинки ваших виконавців і те, що популярне у вас. Orpheon показує їх, коли Головна завантажилась із музичного акаунта (наприклад, YouTube Music). Без акаунта Головна порожня і розділів розширень немає.",
+        "steps": [
+          "Послухайте кілька пісень: виконавці рахуються на цьому телефоні.",
+          "За бажанням: оберіть країну та додайте виконавців у налаштуваннях розширення.",
+          "Прокрутіть Головну вниз, щоб побачити нові розділи."
+        ]
+      },
+      "actions": {
+        "home.sections": "Показує новинки, радіо, чарти та добірки в кінці Головної",
+        "playback.events": "Рахує, яких виконавців ви слухаєте, щоб знаходити їхні новинки",
+        "storage": "Зберігає ці лічильники та розділи на телефоні",
+        "settings.page": "Ваша країна, настрої, виконавці для підписки та показ розділів",
+        "network": "Запитує в Apple і Deezer релізи, чарти, радіо та плейлисти"
+      },
+      "settings": {
+        "country": {
+          "label": "Країна"
+        },
+        "follow": {
+          "label": "Виконавці для підписки"
+        },
+        "moods": {
+          "label": "Настрої та жанри"
+        },
+        "window": {
+          "label": "Нове — випущено за останні"
+        },
+        "showNew": {
+          "label": "Нові релізи"
+        },
+        "showRadio": {
+          "label": "Бо ви слухали"
+        },
+        "showCharts": {
+          "label": "Топ вашої країни"
+        },
+        "showMoods": {
+          "label": "Настрої та жанри"
+        },
+        "refresh": {
+          "label": "Оновити зараз"
+        },
+        "rate": {
+          "label": "Оцінити Fresh Home"
+        },
+        "support": {
+          "label": "Підтримати Fresh Home"
+        },
+        "more": {
+          "label": "Ще від мене: Never Play"
+        },
+        "forget": {
+          "label": "Забути моїх виконавців"
+        }
+      }
+    },
+    "es": {
+      "description": "Llena Inicio: novedades de los artistas que escuchas, una radio del último artista, las canciones y álbumes más escuchados de tu país y listas por ánimo y género. Los recuentos se quedan en el teléfono. Las secciones aparecen al final de Inicio cuando ya cargó desde una cuenta de música.",
+      "welcome": {
+        "message": "Fresh Home añade dos secciones al final de Inicio: lo nuevo de tus artistas y lo popular donde estás. Orpheon las muestra cuando Inicio ha cargado desde una cuenta de música (como YouTube Music). Sin cuenta, Inicio queda vacío y no muestra secciones de extensiones.",
+        "steps": [
+          "Escucha unas canciones: los artistas que reproduces se cuentan en este teléfono.",
+          "Opcional: elige tu país y añade artistas a seguir en los ajustes de la extensión.",
+          "Baja hasta el final de Inicio para ver las secciones nuevas."
+        ]
+      },
+      "actions": {
+        "home.sections": "Muestra novedades, una radio, listas y ánimos al final de Inicio",
+        "playback.events": "Cuenta qué artistas escuchas para encontrar sus novedades",
+        "storage": "Guarda esos recuentos y las secciones en el teléfono",
+        "settings.page": "Tu país, ánimos, artistas a seguir y qué secciones mostrar",
+        "network": "Pide a Apple y Deezer novedades, listas, radios y playlists"
+      },
+      "settings": {
+        "country": {
+          "label": "País"
+        },
+        "follow": {
+          "label": "Artistas a seguir"
+        },
+        "moods": {
+          "label": "Ánimos y géneros"
+        },
+        "window": {
+          "label": "Nuevo significa publicado en los últimos"
+        },
+        "showNew": {
+          "label": "Novedades"
+        },
+        "showRadio": {
+          "label": "Porque escuchaste"
+        },
+        "showCharts": {
+          "label": "Lo más escuchado en tu país"
+        },
+        "showMoods": {
+          "label": "Ánimos y géneros"
+        },
+        "refresh": {
+          "label": "Actualizar ahora"
+        },
+        "rate": {
+          "label": "Valorar Fresh Home"
+        },
+        "support": {
+          "label": "Apoyar Fresh Home"
+        },
+        "more": {
+          "label": "También mío: Never Play"
+        },
+        "forget": {
+          "label": "Olvidar mis artistas"
+        }
+      }
+    },
+    "pt-BR": {
+      "description": "Preenche o Início: lançamentos dos artistas que você ouve, uma rádio do último artista, as músicas e álbuns mais ouvidos do seu país e playlists por humor e gênero. As contagens ficam neste celular. As seções aparecem no fim do Início depois que ele carrega de uma conta de música.",
+      "welcome": {
+        "message": "O Fresh Home adiciona duas seções no fim do Início: as novidades dos seus artistas e o que é popular onde você está. O Orpheon as mostra quando o Início carregou de uma conta de música (como o YouTube Music). Sem conta, o Início fica vazio e sem seções de extensões.",
+        "steps": [
+          "Ouça algumas músicas: os artistas que você toca são contados neste celular.",
+          "Opcional: escolha seu país e adicione artistas para seguir nos ajustes da extensão.",
+          "Role o Início até o fim para ver as seções novas."
+        ]
+      },
+      "actions": {
+        "home.sections": "Mostra lançamentos, uma rádio, paradas e humores no fim do Início",
+        "playback.events": "Conta quais artistas você ouve, para achar os lançamentos deles",
+        "storage": "Guarda essas contagens e as seções neste celular",
+        "settings.page": "Seu país, humores, artistas para seguir e quais seções mostrar",
+        "network": "Pede à Apple e à Deezer lançamentos, paradas, rádios e playlists"
+      },
+      "settings": {
+        "country": {
+          "label": "País"
+        },
+        "follow": {
+          "label": "Artistas para seguir"
+        },
+        "moods": {
+          "label": "Humores e gêneros"
+        },
+        "window": {
+          "label": "Novo significa lançado nos últimos"
+        },
+        "showNew": {
+          "label": "Lançamentos"
+        },
+        "showRadio": {
+          "label": "Porque você ouviu"
+        },
+        "showCharts": {
+          "label": "Mais ouvidas no seu país"
+        },
+        "showMoods": {
+          "label": "Humores e gêneros"
+        },
+        "refresh": {
+          "label": "Atualizar agora"
+        },
+        "rate": {
+          "label": "Avaliar o Fresh Home"
+        },
+        "support": {
+          "label": "Apoiar o Fresh Home"
+        },
+        "more": {
+          "label": "Também meu: Never Play"
+        },
+        "forget": {
+          "label": "Esquecer meus artistas"
+        }
+      }
+    },
+    "fr": {
+      "description": "Remplit l'accueil : nouveautés des artistes que vous écoutez, une radio du dernier artiste, les titres et albums les plus écoutés de votre pays, des playlists par humeur et genre. Les compteurs restent sur ce téléphone. Les sections s'affichent en bas de l'accueil une fois chargé depuis un compte musical.",
+      "welcome": {
+        "message": "Fresh Home ajoute deux sections en bas de l'accueil : les nouveautés de vos artistes et ce qui est populaire chez vous. Orpheon les affiche quand l'accueil s'est chargé depuis un compte musical (comme YouTube Music). Sans compte, l'accueil reste vide et n'affiche aucune section d'extension.",
+        "steps": [
+          "Écoutez quelques titres : les artistes que vous lisez sont comptés sur ce téléphone.",
+          "Facultatif : choisissez votre pays et ajoutez des artistes à suivre dans les réglages de l'extension.",
+          "Descendez en bas de l'accueil pour voir les nouvelles sections."
+        ]
+      },
+      "actions": {
+        "home.sections": "Affiche nouveautés, une radio, classements et ambiances en bas de l'accueil",
+        "playback.events": "Compte les artistes que vous écoutez pour trouver leurs nouveautés",
+        "storage": "Garde ces compteurs et les sections sur ce téléphone",
+        "settings.page": "Votre pays, ambiances, artistes à suivre et sections à afficher",
+        "network": "Demande à Apple et Deezer nouveautés, classements, radios et playlists"
+      },
+      "settings": {
+        "country": {
+          "label": "Pays"
+        },
+        "follow": {
+          "label": "Artistes à suivre"
+        },
+        "moods": {
+          "label": "Ambiances et genres"
+        },
+        "window": {
+          "label": "Nouveau signifie sorti ces derniers"
+        },
+        "showNew": {
+          "label": "Nouveautés"
+        },
+        "showRadio": {
+          "label": "Parce que vous avez écouté"
+        },
+        "showCharts": {
+          "label": "Les plus écoutés de votre pays"
+        },
+        "showMoods": {
+          "label": "Ambiances et genres"
+        },
+        "refresh": {
+          "label": "Actualiser maintenant"
+        },
+        "rate": {
+          "label": "Noter Fresh Home"
+        },
+        "support": {
+          "label": "Soutenir Fresh Home"
+        },
+        "more": {
+          "label": "Aussi de moi : Never Play"
+        },
+        "forget": {
+          "label": "Oublier mes artistes"
+        }
+      }
+    },
+    "de": {
+      "description": "Füllt die Startseite: Neuerscheinungen der Künstler, die du hörst, ein Radio zum zuletzt gehörten Künstler, die Top-Songs und -Alben deines Landes sowie Playlists nach Stimmung und Genre. Die Zähler bleiben auf diesem Handy. Die Bereiche erscheinen unten auf der Startseite, sobald sie von einem Musikkonto geladen wurde.",
+      "welcome": {
+        "message": "Fresh Home fügt unten auf der Startseite zwei Bereiche hinzu: Neues von deinen Künstlern und das, was bei dir beliebt ist. Orpheon zeigt sie, sobald die Startseite von einem Musikkonto geladen wurde (zum Beispiel YouTube Music). Ohne Konto bleibt die Startseite leer und zeigt keine Erweiterungsbereiche.",
+        "steps": [
+          "Hör ein paar Songs: Die Künstler, die du spielst, werden auf diesem Handy gezählt.",
+          "Optional: Wähle dein Land und füge Künstler zum Folgen in den Einstellungen der Erweiterung hinzu.",
+          "Scrolle auf der Startseite nach unten, um die neuen Bereiche zu sehen."
+        ]
+      },
+      "actions": {
+        "home.sections": "Zeigt Neuheiten, ein Radio, Charts und Stimmungen am Ende der Startseite",
+        "playback.events": "Zählt, welche Künstler du hörst, um ihre Neuheiten zu finden",
+        "storage": "Speichert diese Zähler und die Bereiche auf dem Handy",
+        "settings.page": "Dein Land, Stimmungen, Künstler zum Folgen und welche Bereiche erscheinen",
+        "network": "Fragt Apple und Deezer nach Neuheiten, Charts, Radios und Playlists"
+      },
+      "settings": {
+        "country": {
+          "label": "Land"
+        },
+        "follow": {
+          "label": "Künstler zum Folgen"
+        },
+        "moods": {
+          "label": "Stimmungen und Genres"
+        },
+        "window": {
+          "label": "Neu heißt erschienen in den letzten"
+        },
+        "showNew": {
+          "label": "Neuerscheinungen"
+        },
+        "showRadio": {
+          "label": "Weil du gehört hast"
+        },
+        "showCharts": {
+          "label": "Top in deinem Land"
+        },
+        "showMoods": {
+          "label": "Stimmungen und Genres"
+        },
+        "refresh": {
+          "label": "Jetzt aktualisieren"
+        },
+        "rate": {
+          "label": "Fresh Home bewerten"
+        },
+        "support": {
+          "label": "Fresh Home unterstützen"
+        },
+        "more": {
+          "label": "Auch von mir: Never Play"
+        },
+        "forget": {
+          "label": "Meine Künstler vergessen"
+        }
+      }
+    },
+    "tr": {
+      "description": "Ana sayfayı doldurur: dinlediğin sanatçıların yeni çıkanları, son sanatçından bir radyo, ülkendeki en çok dinlenen şarkılar ve albümler, ruh haline ve türe göre çalma listeleri. Dinleme sayıları bu telefonda kalır. Bölümler, ana sayfa bir müzik hesabından yüklendiğinde altında görünür.",
+      "welcome": {
+        "message": "Fresh Home ana sayfanın altına iki bölüm ekler: sanatçılarından yeni çıkanlar ve bulunduğun yerde popüler olanlar. Orpheon bunları ana sayfa bir müzik hesabından (örneğin YouTube Music) yüklendiğinde gösterir. Hesap yoksa ana sayfa boş kalır ve eklenti bölümü görünmez.",
+        "steps": [
+          "Birkaç şarkı dinle: çaldığın sanatçılar bu telefonda sayılır.",
+          "İsteğe bağlı: eklentinin ayarlarında ülkeni seç ve takip edilecek sanatçılar ekle.",
+          "Yeni bölümleri görmek için ana sayfayı en alta kaydır."
+        ]
+      },
+      "actions": {
+        "home.sections": "Ana sayfanın sonunda yeni çıkanları, radyoyu, listeleri, ruh hallerini gösterir",
+        "playback.events": "Yeni çıkanlarını bulmak için hangi sanatçıları çaldığını sayar",
+        "storage": "Bu sayıları ve bölümleri telefonda tutar",
+        "settings.page": "Ülken, ruh hallerin, takip edilen sanatçılar ve hangi bölümlerin görüneceği",
+        "network": "Apple ve Deezer'dan yeni çıkanları, listeleri, radyoları, çalma listelerini alır"
+      },
+      "settings": {
+        "country": {
+          "label": "Ülke"
+        },
+        "follow": {
+          "label": "Takip edilecek sanatçılar"
+        },
+        "moods": {
+          "label": "Ruh halleri ve türler"
+        },
+        "window": {
+          "label": "Yeni, şu kadar önce çıkan demek"
+        },
+        "showNew": {
+          "label": "Yeni çıkanlar"
+        },
+        "showRadio": {
+          "label": "Çaldığın için"
+        },
+        "showCharts": {
+          "label": "Ülkendeki en çok dinlenenler"
+        },
+        "showMoods": {
+          "label": "Ruh halleri ve türler"
+        },
+        "refresh": {
+          "label": "Şimdi yenile"
+        },
+        "rate": {
+          "label": "Fresh Home'u değerlendir"
+        },
+        "support": {
+          "label": "Fresh Home'u destekle"
+        },
+        "more": {
+          "label": "Benden bir tane daha: Never Play"
+        },
+        "forget": {
+          "label": "Sanatçılarımı unut"
+        }
+      }
+    },
+    "id": {
+      "description": "Mengisi Beranda: rilis baru dari artis yang kamu putar, radio dari artis terakhir, lagu dan album teratas negaramu, serta playlist suasana dan genre. Hitungan putar tetap di ponsel ini. Bagian muncul di bawah Beranda setelah Beranda dimuat dari akun musik.",
+      "welcome": {
+        "message": "Fresh Home menambah dua bagian di bawah Beranda: yang baru dari artismu dan yang populer di tempatmu. Orpheon menampilkannya setelah Beranda dimuat dari akun musik (misalnya YouTube Music). Tanpa akun, Beranda kosong dan tidak menampilkan bagian ekstensi.",
+        "steps": [
+          "Putar beberapa lagu: artis yang kamu putar dihitung di ponsel ini.",
+          "Opsional: pilih negaramu dan tambah artis untuk diikuti di pengaturan ekstensi.",
+          "Gulir Beranda ke bawah untuk melihat bagian baru."
+        ]
+      },
+      "actions": {
+        "home.sections": "Menampilkan rilis baru, radio, tangga lagu, dan suasana di akhir Beranda",
+        "playback.events": "Menghitung artis yang kamu putar untuk mencari rilis barunya",
+        "storage": "Menyimpan hitungan itu dan bagian-bagiannya di ponsel",
+        "settings.page": "Negaramu, suasana, artis yang diikuti, dan bagian yang tampil",
+        "network": "Meminta rilis, tangga lagu, radio, dan playlist dari Apple dan Deezer"
+      },
+      "settings": {
+        "country": {
+          "label": "Negara"
+        },
+        "follow": {
+          "label": "Artis yang diikuti"
+        },
+        "moods": {
+          "label": "Suasana dan genre"
+        },
+        "window": {
+          "label": "Baru berarti dirilis dalam"
+        },
+        "showNew": {
+          "label": "Rilis baru"
+        },
+        "showRadio": {
+          "label": "Karena kamu memutar"
+        },
+        "showCharts": {
+          "label": "Teratas di negaramu"
+        },
+        "showMoods": {
+          "label": "Suasana dan genre"
+        },
+        "refresh": {
+          "label": "Segarkan sekarang"
+        },
+        "rate": {
+          "label": "Beri nilai Fresh Home"
+        },
+        "support": {
+          "label": "Dukung Fresh Home"
+        },
+        "more": {
+          "label": "Dari saya juga: Never Play"
+        },
+        "forget": {
+          "label": "Lupakan artis saya"
+        }
+      }
+    },
+    "hi": {
+      "description": "होम भरता है: आपके सुने कलाकारों की नई रिलीज़, आख़िरी कलाकार का रेडियो, आपके देश के टॉप गाने और एल्बम, और मूड व जॉनर की प्लेलिस्ट। सुनने की गिनती इसी फ़ोन पर रहती है। सेक्शन होम के नीचे तब दिखते हैं जब होम किसी म्यूज़िक अकाउंट से लोड हो जाए।",
+      "welcome": {
+        "message": "Fresh Home होम के नीचे दो सेक्शन जोड़ता है: आपके कलाकारों की नई चीज़ें और आपके यहाँ जो लोकप्रिय है। Orpheon इन्हें तब दिखाता है जब होम किसी म्यूज़िक अकाउंट (जैसे YouTube Music) से लोड हो जाए। अकाउंट के बिना होम खाली रहता है और एक्सटेंशन के सेक्शन नहीं दिखते।",
+        "steps": [
+          "कुछ गाने सुनें: आप जिन कलाकारों को चलाते हैं, वे इसी फ़ोन पर गिने जाते हैं।",
+          "वैकल्पिक: एक्सटेंशन की सेटिंग में अपना देश चुनें और फ़ॉलो करने के लिए कलाकार जोड़ें।",
+          "नए सेक्शन देखने के लिए होम को नीचे तक स्क्रॉल करें।"
+        ]
+      },
+      "actions": {
+        "home.sections": "होम के अंत में नई रिलीज़, रेडियो, चार्ट और मूड दिखाता है",
+        "playback.events": "गिनता है कि आप कौन से कलाकार चलाते हैं, ताकि उनकी नई रिलीज़ मिलें",
+        "storage": "ये गिनतियाँ और सेक्शन फ़ोन पर रखता है",
+        "settings.page": "आपका देश, मूड, फ़ॉलो किए कलाकार और कौन से सेक्शन दिखें",
+        "network": "Apple और Deezer से रिलीज़, चार्ट, रेडियो और प्लेलिस्ट माँगता है"
+      },
+      "settings": {
+        "country": {
+          "label": "देश"
+        },
+        "follow": {
+          "label": "फ़ॉलो करने के लिए कलाकार"
+        },
+        "moods": {
+          "label": "मूड और जॉनर"
+        },
+        "window": {
+          "label": "नया यानी पिछले इतने समय में आया"
+        },
+        "showNew": {
+          "label": "नई रिलीज़"
+        },
+        "showRadio": {
+          "label": "क्योंकि आपने सुना"
+        },
+        "showCharts": {
+          "label": "आपके देश में टॉप"
+        },
+        "showMoods": {
+          "label": "मूड और जॉनर"
+        },
+        "refresh": {
+          "label": "अभी रीफ़्रेश करें"
+        },
+        "rate": {
+          "label": "Fresh Home को रेट करें"
+        },
+        "support": {
+          "label": "Fresh Home को सपोर्ट करें"
+        },
+        "more": {
+          "label": "मेरा एक और: Never Play"
+        },
+        "forget": {
+          "label": "मेरे कलाकार भूल जाएँ"
+        }
+      }
+    },
+    "ar": {
+      "description": "يملأ الرئيسية: إصدارات جديدة لفنانيك، وراديو لآخر فنان استمعت إليه، وأفضل أغاني وألبومات بلدك، وقوائم حسب المزاج والنوع. تبقى أعداد التشغيل على هذا الهاتف. تظهر الأقسام أسفل الرئيسية بعد تحميلها من حساب موسيقى.",
+      "welcome": {
+        "message": "يضيف Fresh Home قسمين أسفل الرئيسية: الجديد من فنانيك والرائج في بلدك. يعرضهما Orpheon بعد أن تُحمَّل الرئيسية من حساب موسيقى (مثل YouTube Music). بلا حساب تبقى الرئيسية فارغة ولا تظهر أقسام الإضافات.",
+        "steps": [
+          "استمع إلى بضع أغانٍ: يُحصى الفنانون الذين تشغّلهم على هذا الهاتف.",
+          "اختياري: اختر بلدك وأضف فنانين لمتابعتهم من إعدادات الإضافة.",
+          "مرّر الرئيسية إلى الأسفل لترى الأقسام الجديدة."
+        ]
+      },
+      "actions": {
+        "home.sections": "يعرض الجديد وراديو وقوائم الأعلى والمزاج في نهاية الرئيسية",
+        "playback.events": "يحصي الفنانين الذين تشغّلهم ليجد إصداراتهم الجديدة",
+        "storage": "يحتفظ بهذه الأعداد والأقسام على الهاتف",
+        "settings.page": "بلدك والمزاج والفنانون المتابَعون وأي الأقسام تظهر",
+        "network": "يطلب من Apple وDeezer الإصدارات والقوائم والراديو وقوائم التشغيل"
+      },
+      "settings": {
+        "country": {
+          "label": "البلد"
+        },
+        "follow": {
+          "label": "فنانون للمتابعة"
+        },
+        "moods": {
+          "label": "المزاج والأنواع"
+        },
+        "window": {
+          "label": "الجديد يعني صدر خلال آخر"
+        },
+        "showNew": {
+          "label": "إصدارات جديدة"
+        },
+        "showRadio": {
+          "label": "لأنك استمعت"
+        },
+        "showCharts": {
+          "label": "الأعلى في بلدك"
+        },
+        "showMoods": {
+          "label": "المزاج والأنواع"
+        },
+        "refresh": {
+          "label": "حدّث الآن"
+        },
+        "rate": {
+          "label": "قيّم Fresh Home"
+        },
+        "support": {
+          "label": "ادعم Fresh Home"
+        },
+        "more": {
+          "label": "ومني أيضًا: Never Play"
+        },
+        "forget": {
+          "label": "انسَ فنانيّ"
+        }
+      }
+    }
   }
 }

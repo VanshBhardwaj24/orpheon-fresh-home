@@ -2,7 +2,7 @@
   "offline": true,
   "track": { "title": "Espresso", "artist": "Sabrina Carpenter" },
   "steps": [
-    { "hook": "home", "expect": { "contains": "Ratings issue" } },
+    { "hook": "home", "expect": { "contains": "Rate it good" } },
     { "hook": "tap", "action": "hideRate" },
     { "storage": { "hideRate": true } },
     { "hook": "home", "expect": { "contains": "ko-fi.com/vanshmusic" } },
