@@ -1,14 +1,14 @@
 {
   "id": "io.github.vanshbhardwaj24.freshhome",
   "name": "Fresh Home",
-  "version": "1.1.1",
-  "versionCode": 3,
+  "version": "1.1.2",
+  "versionCode": 4,
   "author": "Vansh Bhardwaj",
   "description": "Fills Home: new releases from the artists you play, a radio from the last artist you played, the top songs and albums of your country, and mood and genre playlists. Play counts stay on this phone; the catalogues are only asked by artist name. The sections show at the bottom of Home once Home has loaded from your music account: with no account, Orpheon's Home stays empty and shows no extension sections.",
   "homepage": "https://github.com/VanshBhardwaj24/orpheon-fresh-home",
   "category": "discovery",
   "tags": ["home", "new releases", "charts", "radio", "discovery", "moods"],
-  "changelog": "New in 1.1.1:\n- Fixes the \"is not a spotify:track: uri\" error on Revera and other Orpheon forks that open only Spotify items. Fresh Home now shows a short note there instead of failing and switching itself off. It still needs Orpheon to show songs.\n\nNew in 1.1.0:\n- The welcome note says where the sections appear, and that Orpheon shows them only once Home has loaded from a music account.\n- The store page, welcome note and settings in 10 more languages: Русский, Українська, Español, Português, Français, Deutsch, Türkçe, Bahasa Indonesia, हिन्दी, العربية.\n- After a week, one line on Home asks you to rate Fresh Home in the store. One tap hides it.\n- Settings: Rate Fresh Home, Also by me: Never Play, and a Ko-fi support link.",
+  "changelog": "New in 1.1.2:\n- The Revera check from 1.1.1 did not catch Revera. It does now: there Fresh Home shows a note to install Fresh Home for Revera instead of failing.\n\nNew in 1.1.1:\n- Fixes the \"is not a spotify:track: uri\" error on Revera and other Orpheon forks that open only Spotify items. Fresh Home now shows a short note there instead of failing and switching itself off. It still needs Orpheon to show songs.\n\nNew in 1.1.0:\n- The welcome note says where the sections appear, and that Orpheon shows them only once Home has loaded from a music account.\n- The store page, welcome note and settings in 10 more languages: Русский, Українська, Español, Português, Français, Deutsch, Türkçe, Bahasa Indonesia, हिन्दी, العربية.\n- After a week, one line on Home asks you to rate Fresh Home in the store. One tap hides it.\n- Settings: Rate Fresh Home, Also by me: Never Play, and a Ko-fi support link.",
   "actions": [
     { "name": "home.sections", "why": "Shows new releases, a radio, charts and moods at the end of Home" },
     { "name": "playback.events", "why": "Counts which artists you play, to find their new releases" },
