@@ -474,17 +474,15 @@ function home() {
 // Orpheon opens Deezer and Apple Music items. Revera, a fork that opens only spotify: items,
 // rejects every such answer as an error, and three errors in a row switch the extension off.
 // Revera has the features 'raw.base64', 'artwork' and 'download.transform'; Orpheon has none of
-// them, so with any of them Home answers one plain note (Fresh Home for Revera is the build for it).
+// them, so with any of them Home answers an empty list (Fresh Home for Revera is the build for it).
 function hasCatalog() {
   var f = myspoti.features || [];
   return !(f.indexOf('raw.base64') >= 0 || f.indexOf('artwork') >= 0 || f.indexOf('download.transform') >= 0);
 }
 
 myspoti.provide('home', function () {
-  if (!hasCatalog()) {
-    return [{ type: 'section', title: 'Fresh Home', blocks: [{ type: 'text', style: 'caption',
-      text: 'This build of Fresh Home is for Orpheon. In Revera, install Fresh Home for Revera from the store and turn this one off.' }] }];
-  }
+  // Nothing on Revera: Fresh Home for Revera is the build for it, and a note here would show next to its sections.
+  if (!hasCatalog()) return [];
   return home();
 });
 
