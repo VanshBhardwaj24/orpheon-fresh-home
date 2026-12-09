@@ -471,7 +471,20 @@ function home() {
 
 // ---------- wiring ----------
 
-myspoti.provide('home', function () { return home(); });
+// Orpheon opens Deezer and Apple Music items. A fork that opens only spotify: items (Revera)
+// rejects every such answer as an error, and three errors in a row switch the extension off.
+// 'sources.race' is a feature only Orpheon has, so without it Home answers one plain note.
+function hasCatalog() {
+  return !!(myspoti.features && myspoti.features.indexOf('sources.race') >= 0);
+}
+
+myspoti.provide('home', function () {
+  if (!hasCatalog()) {
+    return [{ type: 'section', title: 'Fresh Home', blocks: [{ type: 'text', style: 'caption',
+      text: 'Fresh Home needs Orpheon. It lists Deezer and Apple Music songs, and this app opens only Spotify items, so there is nothing to show here.' }] }];
+  }
+  return home();
+});
 
 myspoti.provide('tap', function (e) {
   if (e.action === 'refresh') askRefresh(true);
